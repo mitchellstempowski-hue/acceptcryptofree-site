@@ -24,7 +24,7 @@
   // Contact form -> FormSubmit (free form backend, no server needed)
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
-  form.addEventListener('submit', function(e){
+  if(form&&note)form.addEventListener('submit', function(e){
     e.preventDefault();
     var data = new FormData(form);
     if (data.get('website')) { // honeypot: silently "succeed"
