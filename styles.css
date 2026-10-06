@@ -108,7 +108,20 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg)
 .form-note{font-size:.9rem;min-height:1.4em}
 .form-note.ok{color:#4ade80}
 .form-note.err{color:#f87171}
-
+/* FOUNDER */.founder-email{font-size:1.15rem;margin:20px 0}
+.founder-email a{color:var(--gold2);font-weight:700;text-decoration:none}
+.founder-email a:hover{text-decoration:underline}
+.center-ctas{justify-content:center}
+.nav-links a.active{color:var(--gold)}
+@media(max-width:900px){.founder-grid{grid-template-columns:1fr;gap:32px}.founder-hero{padding:120px 0 60px}}
+.founder-hero{padding:150px 0 90px;position:relative;overflow:hidden}
+.founder-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.founder-photo img{width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.founder-copy h1{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
+.founder-points{display:grid;gap:16px;margin:28px 0}
+.founder-point{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.founder-point strong{display:block;margin-bottom:6px;color:var(--gold)}
+.founder-point p{color:var(--muted);font-size:.95rem}
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:48px 0 28px;background:var(--bg)}
 .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:28px}
@@ -131,3 +144,4 @@ footer a{color:var(--gold2)}
   .nav-toggle{display:flex}
   .nav .btn-sm{margin-left:0}
 }
+
