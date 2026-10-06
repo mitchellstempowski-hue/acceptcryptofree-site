@@ -21,25 +21,47 @@
     if (e.target.tagName === 'A') links.classList.remove('open');
   });
 
-  // Contact form -> contact.php (JSON)
+  // Contact form -> FormSubmit (free form backend, no server needed)
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var data = new FormData(form);
+    if (data.get('website')) { // honeypot: silently "succeed"
+      note.textContent = 'Thanks — your message is on its way. We\'ll reply shortly.';
+      note.classList.add('ok');
+      form.reset();
+      return;
+    }
+    var name = (data.get('name') || '').toString().trim();
+    var email = (data.get('email') || '').toString().trim();
+    var message = (data.get('message') || '').toString().trim();
+    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      note.textContent = 'Please include your name, a valid email, and a message.';
+      note.classList.add('err');
+      return;
+    }
     note.textContent = 'Sending…';
     note.className = 'form-note';
-    var data = new FormData(form);
-    fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.fromEntries(data))})
+    fetch('https://formsubmit.co/ajax/mitchell@msecomllc.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({
+        name: name,
+        business: (data.get('business') || '').toString(),
+        email: email,
+        phone: (data.get('phone') || '').toString(),
+        message: message,
+        _subject: 'Website inquiry — AcceptCryptoFree.com',
+        _captcha: 'false',
+        _template: 'table'
+      })
+    })
       .then(function(r){ return r.json(); })
-      .then(function(j){
-        if (j.ok) {
-          note.textContent = 'Thanks — your message is on its way. We\'ll reply shortly.';
-          note.classList.add('ok');
-          form.reset();
-        } else {
-          note.textContent = j.error || 'Something went wrong. Please email mitchell@msecomllc.com directly.';
-          note.classList.add('err');
-        }
+      .then(function(){
+        note.textContent = 'Thanks — your message is on its way. We\'ll reply shortly.';
+        note.classList.add('ok');
+        form.reset();
       })
       .catch(function(){
         note.textContent = 'Something went wrong. Please email mitchell@msecomllc.com directly.';
